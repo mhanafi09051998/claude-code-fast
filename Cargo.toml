@@ -1,0 +1,36 @@
+[package]
+name = "claude-code-fast"
+version = "0.1.0"
+edition = "2021"
+description = "An unofficial, Rust-native agentic coding CLI inspired by Claude Code"
+license = "MIT"
+repository = "https://github.com/mhanafi09051998/claude-code-fast"
+readme = "README.md"
+keywords = ["claude", "anthropic", "cli", "agent", "coding"]
+categories = ["command-line-utilities", "development-tools"]
+
+[[bin]]
+name = "ccf"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env"] }
+dirs = "5"
+futures-util = "0.3"
+globset = "0.4"
+ignore = "0.4"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream", "json"] }
+rustyline = "14"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "process", "signal", "time", "io-util"] }
+
+[target.'cfg(windows)'.dependencies]
+enable-ansi-support = "0.2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
